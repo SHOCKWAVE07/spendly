@@ -19,6 +19,7 @@
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-primary">Start tracking free</a>
             <a href="{{ url_for('login') }}" class="btn-ghost">Sign in</a>
+            <a href="#" class="btn-ghost" id="how-it-works-btn">See how it works</a>
         </div>
     </div>
     <div class="hero-visual">
@@ -89,4 +90,51 @@
     </div>
 </section>
 
+<div class="modal-overlay" id="video-modal">
+    <div class="modal-box" id="modal-box">
+        <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+        <div class="modal-video-wrapper">
+            <iframe
+                id="modal-iframe"
+                src=""
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                allow="autoplay; encrypted-media"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        var modal    = document.getElementById('video-modal');
+        var box      = document.getElementById('modal-box');
+        var iframe   = document.getElementById('modal-iframe');
+        var openBtn  = document.getElementById('how-it-works-btn');
+        var closeBtn = document.getElementById('modal-close');
+
+        function openModal(e) {
+            e.preventDefault();
+            iframe.src = iframe.dataset.src;
+            modal.classList.add('is-open');
+        }
+
+        function closeModal() {
+            iframe.src = '';
+            modal.classList.remove('is-open');
+        }
+
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', function (e) {
+            if (!box.contains(e.target)) {
+                closeModal();
+            }
+        });
+    })();
+</script>
 {% endblock %}
