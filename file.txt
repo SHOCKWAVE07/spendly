@@ -14,17 +14,10 @@ Do not modify anything else on the page.
 Create a "Terms and Conditions" page for Spendly.
 
 1. Add a new route in @app.py:
-GET /terms → renders templates/terms.html
+GET /privacy → renders templates/terms.html
 
-Create templates/terms.html with generic terms and conditions content appropriate for a personal expense tracking app.
-Include sections like:
+Create templates/terms.html with generic privacy content appropriate for a personal expense tracking app.
+Include sections like: Data we collect , How We Use your Data, Data Storage, Thrid Party Sevices and contact us.
+Match the stype of terms.html
 
-Acceptance of Terms
-Use of Service
-User Data
-Limitations of Liability
-Changes to Terms
-
-Extend base.html if it exists, otherwise match the style of landing.html.
-
-In templates/landing.html, update the "Terms and Conditions" footer link href from "#" to "/terms".
+In templates/landing.html, update the "Privacy Policy" footer link href from "#" to "/privacy".
